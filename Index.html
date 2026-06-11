@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+body {
+  margin:0;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(135deg,#ffc0cb,#ffe4e1,#ffd6ec);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+.box {
+  background: rgba(255,255,255,0.3);
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 0 20px rgba(255,105,180,0.4);
+}
+
+
+input {
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  text-align:center;
+  margin-top:10px;
+}
+
+
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* ARROW */
+.arrow {
+  margin-top:10px;
+  font-size:25px;
+  animation: move 1s infinite alternate;
+}
+
+@keyframes move {
+  from {transform: translateX(0);}
+  to {transform: translateX(20px);}
+}
+
+#surprise {
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  position:absolute;
+  top:0;
+  width:100%;
+}
+
+.flower {
+  font-size:70px;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+  100% {transform: translateY(0);}
+}
+
+
+.heart {
+  position:absolute;
+  color:#ff4d88;
+  font-size:20px;
+  pointer-events:none;
+  animation: fade 1s forwards;
+}
+
+@keyframes fade {
+  0% {
+    opacity:1;
+    transform:scale(1) translateY(0);
+  }
+  100% {
+    opacity:0;
+    transform:scale(2) translateY(-20px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<div id="main" class="box">
+  <h3>Enter monthsarry 💖</h3>
+  <input type="text" id="date" placeholder="">
+  <br>
+  <button onclick="check()">Enter</button>
+  <div class="arrow">➜➜➜</div>
+</div>
+
+
+<div id="surprise">
+  <div class="flower">🌸</div>
+  <h2>Hi Babyyyy</h2>
+  <p>
+    
+    I love you always ❤️<br>
+    Thank you for everything ✨<br>
+    You make me happy everyday 🌸
+  </p>
+</div>
+
+<script>
+// CHECK DATE
+function check(){
+  var val = document.getElementById("date").value;
+
+  if(val === "january 11"){ // change this
+    document.getElementById("main").style.display="none";
+    document.getElementById("surprise").style.display="flex";
+  } else {
+    alert("Wrong monthsarry 😢");
+  }
+}
+
+// HEART TRAIL EFFECT
+document.addEventListener("touchmove", createHeart);
+document.addEventListener("mousemove", createHeart);
+
+function createHeart(e){
+  let x = e.touches ? e.touches[0].clientX : e.clientX;
+  let y = e.touches ? e.touches[0].clientY : e.clientY;
+
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
